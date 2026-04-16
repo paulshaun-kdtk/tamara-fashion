@@ -26,8 +26,16 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
+      .addCase(checkSessionThunk.pending, (state) => {
+        state.loading = true;
+      })
       .addCase(checkSessionThunk.fulfilled, (state, action) => {
+        state.loading = false;
         state.user = action.payload;
+      })
+      .addCase(checkSessionThunk.rejected, (state) => {
+        state.loading = false;
+        state.user = null;
       })
       .addCase(logoutThunk.fulfilled, (state) => {
         state.user = null;

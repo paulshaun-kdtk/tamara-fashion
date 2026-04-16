@@ -1,69 +1,69 @@
 "use client";
 
-import { Table } from "flowbite-react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Table, Badge, Spinner } from "flowbite-react";
+import { getOrdersThunk } from "../../redux/orders/ordersSlice";
+
+const statusColor = {
+  completed: "success",
+  in_progress: "warning",
+  cancelled: "failure",
+};
 
 export function RecentTripsTable() {
+  const dispatch = useDispatch();
+  const { items: orders, loading } = useSelector((state) => state.orders);
+
+  useEffect(() => {
+    dispatch(getOrdersThunk());
+  }, [dispatch]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-10">
+        <Spinner size="lg" />
+        <span className="ml-3 text-gray-500 dark:text-gray-400">Loading orders...</span>
+      </div>
+    );
+  }
+
+  if (!orders.length) {
+    return (
+      <p className="py-8 text-center text-gray-500 dark:text-gray-400">
+        No orders yet. Browse designs above and place your first order!
+      </p>
+    );
+  }
+
   return (
     <div className="overflow-x-auto">
       <Table hoverable>
         <Table.Head>
-          <Table.HeadCell>Title</Table.HeadCell>
-          <Table.HeadCell>Driver</Table.HeadCell>
-          <Table.HeadCell>Vehicle</Table.HeadCell>
+          <Table.HeadCell>Order ID</Table.HeadCell>
+          <Table.HeadCell>Customer</Table.HeadCell>
+          <Table.HeadCell>Item</Table.HeadCell>
+          <Table.HeadCell>Price</Table.HeadCell>
+          <Table.HeadCell>Date</Table.HeadCell>
           <Table.HeadCell>Status</Table.HeadCell>
-          <Table.HeadCell>
-            <span className="sr-only">View</span>
-          </Table.HeadCell>
         </Table.Head>
         <Table.Body className="divide-y">
-          <Table.Row className="bg-white dark:border-gray-700 dark:bg-gray-800">
-            <Table.Cell className="whitespace-nowrap font-medium text-gray-900 dark:text-white">
-              Delivery
-            </Table.Cell>
-            <Table.Cell>Jake Test</Table.Cell>
-            <Table.Cell>AEF9001</Table.Cell>
-            <Table.Cell>Active</Table.Cell>
-            <Table.Cell>
-              <a
-                href="/"
-                className="font-medium text-cyan-600 hover:underline dark:text-cyan-500"
-              >
-                View
-              </a>
-            </Table.Cell>
-          </Table.Row>
-          <Table.Row className="bg-white dark:border-gray-700 dark:bg-gray-800">
-            <Table.Cell className="whitespace-nowrap font-medium text-gray-900 dark:text-white">
-              Client Pickup
-            </Table.Cell>
-            <Table.Cell>John Doe</Table.Cell>
-            <Table.Cell>AJK 5541</Table.Cell>
-            <Table.Cell>Completed</Table.Cell>
-            <Table.Cell>
-              <a
-                href="/"
-                className="font-medium text-cyan-600 hover:underline dark:text-cyan-500"
-              >
-                View
-              </a>
-            </Table.Cell>
-          </Table.Row>
-          <Table.Row className="bg-white dark:border-gray-700 dark:bg-gray-800">
-            <Table.Cell className="whitespace-nowrap font-medium text-gray-900 dark:text-white">
-              Staff Drop Off
-            </Table.Cell>
-            <Table.Cell>Kdtk Test</Table.Cell>
-            <Table.Cell>AFD 7626</Table.Cell>
-            <Table.Cell>In Progress</Table.Cell>
-            <Table.Cell>
-              <a
-                href="/"
-                className="font-medium text-cyan-600 hover:underline dark:text-cyan-500"
-              >
-                View
-              </a>
-            </Table.Cell>
-          </Table.Row>
+          {orders.slice(0, 10).map((order) => (
+            <Table.Row key={order.$id} className="bg-white dark:border-gray-700 dark:bg-gray-800">
+              <Table.Cell className="whitespace-nowrap font-medium text-gray-900 dark:text-white">
+                {order.$id?.slice(0, 8)}
+              </Table.Cell>
+              <Table.Cell>{order.customer || "—"}</Table.Cell>
+              <Table.Cell>{order.item_sold || "—"}</Table.Cell>
+              <Table.Cell>{order.item_price || "—"}</Table.Cell>
+              <Table.Cell>{order.sold_date || "—"}</Table.Cell>
+              <Table.Cell>
+                <Badge color={statusColor[order.status] || "info"}>
+                  {order.status?.replace("_", " ") || "—"}
+                </Badge>
+              </Table.Cell>
+            </Table.Row>
+          ))}
         </Table.Body>
       </Table>
     </div>

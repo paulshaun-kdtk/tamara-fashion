@@ -24,7 +24,7 @@ export function SignupPage() {
       <div className="m-auto max-w-3xl p-5">
         <h3 className="mb-5 text-center text-lg font-bold text-gray-900 dark:text-white">
           {" "}
-          Request An Account
+          Create Your Account
         </h3>
 
         <form className="flex w-full flex-col gap-4 border-4 border-double border-green-200 bg-white p-5 dark:bg-gray-600">
@@ -35,7 +35,7 @@ export function SignupPage() {
             <TextInput
               id="name"
               type="text"
-              placeholder="eg. Kudzai Shaun Example"
+              placeholder="eg. Tamara M"
               required
               shadow
             />
@@ -56,12 +56,12 @@ export function SignupPage() {
 
           <div>
             <div className="mb-2 block">
-              <Label htmlFor="id_number" value="Your National Id Number" />
+              <Label htmlFor="password" value="Password" />
             </div>
             <TextInput
-              id="id_number"
-              type="text"
-              placeholder="eg. 013456789A10"
+              id="password"
+              type="password"
+              placeholder="Create a password"
               required
               shadow
             />
@@ -74,7 +74,7 @@ export function SignupPage() {
             <TextInput
               id="phone_number"
               type="text"
-              placeholder="eg. +(111) 22 333 4444"
+              placeholder="eg. +263 77 327 0686"
               required
               shadow
             />
@@ -82,16 +82,12 @@ export function SignupPage() {
 
           <div>
             <div className="mb-2 block">
-              <Label
-                htmlFor="reporting_manager"
-                value="Your Line Manager's Email Address"
-              />
+              <Label htmlFor="address" value="Delivery Address (optional)" />
             </div>
             <TextInput
-              id="reporting_manager"
-              type="email"
-              placeholder="eg. kudzaimanager@example.com"
-              required
+              id="address"
+              type="text"
+              placeholder="eg. 12 Samora Machel Ave, Harare"
               shadow
             />
           </div>
@@ -100,18 +96,15 @@ export function SignupPage() {
             <Checkbox id="agree" required />
             <Label htmlFor="agree" className="flex">
               I agree with the&nbsp;
-              <a
-                href="/app/terms/usage_terms"
-                className="text-cyan-600 hover:underline dark:text-cyan-500"
-              >
-                terms of use
-              </a>
+              <span className="text-cyan-600 dark:text-cyan-500">
+                terms and conditions
+              </span>
             </Label>
           </div>
-          <Button type="submit">Request Account Activation </Button>
+          <Button type="submit">Create Account</Button>
         </form>
         <Label className="mt-1 flex justify-end">
-          Have an active account?&nbsp;
+          Already have an account?&nbsp;
           <a
             href="/"
             className="text-cyan-600 hover:underline dark:text-cyan-500"

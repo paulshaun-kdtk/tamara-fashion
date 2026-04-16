@@ -8,7 +8,7 @@ export const FilterComponent = () => {
     rating: 0,
   });
 
-  const categories = ["Electronics", "Fashion", "Home", "Beauty"];
+  const categories = ["T-Shirts", "Hoodies", "Pants", "Footwear", "Sweaters"];
   const [ratingChecked, setRatingChecked] = useState(new Array(5).fill(false));
   const [priceRangeValue, setPriceRangeValue] = useState(0);
 
@@ -100,20 +100,20 @@ export const FilterComponent = () => {
               <input
                 id="priceRange"
                 type="range"
-                min="100"
-                max="1500"
+                min="5"
+                max="100"
                 value={priceRangeValue}
                 onChange={handlePriceRangeChange}
                 className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 dark:bg-gray-700"
               />
               <span className="absolute -bottom-6 start-0 text-sm text-gray-500 dark:text-gray-400">
-                Min ($100)
+                Min ($5)
               </span>
               <span className="absolute -bottom-6 start-1/2 -translate-x-1/2 text-sm text-gray-500 dark:text-gray-400 rtl:translate-x-1/2">
                 ${priceRangeValue}
               </span>
               <span className="absolute -bottom-6 end-0 text-sm text-gray-500 dark:text-gray-400">
-                Max ($1500)
+                Max ($100)
               </span>
             </div>
           </div>

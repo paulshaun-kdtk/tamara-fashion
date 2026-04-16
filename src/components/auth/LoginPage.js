@@ -38,7 +38,7 @@ export function LoginPage() {
     <main
       className="min-h-screen gap-2 dark:bg-gray-800"
       style={{
-        backgroundImage: "url('/images/zw_merch-variant.png')",
+        backgroundImage: "url('/images/zw_merch-variant.jpg')",
         backgroundSize: "cover",
         backgroundRepeat: "no-repeat",
       }}
@@ -101,18 +101,14 @@ export function LoginPage() {
           {alertContent}
         </form>
         <Label className="mt-1 flex justify-end text-gray-200">
-          Don't Have an active account?&nbsp;
-          <a
-            href="/signup"
-            className="text-cyan-600 hover:underline dark:text-cyan-500"
-          >
-            Request For One.
-          </a>
+    
+          DEMO CREDENTIALS: admin@mail.com | password
+
         </Label>
         <Label className="mt-1 flex justify-end text-gray-200">
           Back To&nbsp;
           <a
-            href="/home"
+            href="/"
             className="text-cyan-600 hover:underline dark:text-cyan-500"
           >
             Home

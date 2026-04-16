@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Navbar, Button, Avatar, Dropdown, Modal } from "flowbite-react";
 import { GrCloudUpload } from "react-icons/gr";
 import { IoIosHome } from "react-icons/io";
@@ -28,6 +28,7 @@ function NavBar() {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const user = useSelector((state) => state.auth.user);
 
   const handleLogout = () => {
     dispatch(logoutThunk())
@@ -56,14 +57,14 @@ function NavBar() {
           </Navbar.Brand>
         </Link>
         <div className="flex md:order-2">
-          <Button
+          {/* <Button
             onClick={() => setOpenModal(true)}
             className="mr-2 rounded-md bg-blue-400 dark:bg-blue-500"
             size="sm"
           >
             <GrCloudUpload size={22} className="mr-1" />
             Upload Custom Design
-          </Button>
+          </Button> */}
           <Navbar.Toggle />
           <Dropdown
             label=""
@@ -80,9 +81,9 @@ function NavBar() {
             )}
           >
             <Dropdown.Header>
-              <span className="block text-sm">Shaun Test</span>
+              <span className="block text-sm">{user?.name || "Guest"}</span>
               <span className="block truncate text-sm font-medium">
-                shaun@flowbite.com
+                {user?.email || ""}
               </span>
             </Dropdown.Header>
             <Dropdown.Item
@@ -113,19 +114,6 @@ function NavBar() {
             <Navbar.Link className="flex justify-evenly" active>
               <IoIosHome className="mr-1" size={16} />
               Home
-            </Navbar.Link>
-          </Link>
-
-          <Link to={"/trips/drivers"}>
-            <Navbar.Link className="flex justify-evenly">
-              <SiCloudfoundry size={16} className="mr-1" />
-              Your Designs
-            </Navbar.Link>
-          </Link>
-          <Link to={"/trips/drivers"}>
-            <Navbar.Link href="/trips/drivers" className="flex justify-evenly">
-              <CgOpenCollective className="mr-1" size={18} />
-              Order History
             </Navbar.Link>
           </Link>
         </Navbar.Collapse>

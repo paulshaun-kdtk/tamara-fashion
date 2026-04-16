@@ -66,12 +66,9 @@ export function DesignModal({ openModal = false, setOpenModal }) {
               />
               <Label htmlFor="remember">Make Public</Label>
             </div>
-            <a
-              href="/"
-              className="text-sm text-cyan-700 hover:underline dark:text-cyan-500"
-            >
+            <span className="text-sm text-cyan-700 dark:text-cyan-500">
               Public design policy
-            </a>
+            </span>
           </div>
           {publicDesign && (
             <span className="text-sm font-light text-yellow-400">
@@ -85,7 +82,7 @@ export function DesignModal({ openModal = false, setOpenModal }) {
           <div className="flex justify-between text-sm font-medium text-gray-500 dark:text-gray-300">
             Having issues?&nbsp;
             <a
-              href="/"
+              href="mailto:support@zw_merch.com"
               className="text-cyan-700 hover:underline dark:text-cyan-500"
             >
               Contact Us

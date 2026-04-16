@@ -9,7 +9,6 @@ import {
 } from "flowbite-react";
 import { HiCalendar, HiUserAdd, HiOutlineUserGroup } from "react-icons/hi";
 import { twMerge } from "tailwind-merge";
-import { Link } from "react-router-dom";
 
 export function ProfileDrawer({ isOpen, setIsOpen }) {
   const handleClose = () => setIsOpen(false);
@@ -32,7 +31,7 @@ export function ProfileDrawer({ isOpen, setIsOpen }) {
               <Label htmlFor="title" className="mb-2 block">
                 Full Name
               </Label>
-              <TextInput id="title" name="title" defaultValue="Shaun K" />
+              <TextInput id="title" name="title" defaultValue="Tamara" />
             </div>
             <div className="mb-6 mt-3">
               <Label htmlFor="title" className="mb-2 block">
@@ -43,7 +42,7 @@ export function ProfileDrawer({ isOpen, setIsOpen }) {
                 name="title"
                 type="email"
                 disabled
-                defaultValue="shaun@zw_custom.com"
+                defaultValue="admin@zw_custom.com"
               />
             </div>
             <div className="mb-6 mt-3">
@@ -109,11 +108,7 @@ export function ProfileDrawer({ isOpen, setIsOpen }) {
           </form>
         </Drawer.Items>
 
-        <Link to="/kdtk/admin/" className="mb-0 flex justify-end">
-          <span className="text-blue-500 hover:underline dark:text-emerald-500">
-            Admin Panel
-          </span>
-        </Link>
+
       </Drawer>
     </>
   );

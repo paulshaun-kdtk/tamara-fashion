@@ -122,39 +122,32 @@ export function SettingsDrawer({ isOpen, setIsOpen }) {
             </div>
             <p className="mb-2 text-sm text-gray-500 dark:text-gray-400">
               <a
-                href="mailto:info@company.com"
-                target="__blank"
+                href="mailto:support@zw_merch.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:underline"
               >
-                dev@zw_custom.com
+                support@zw_merch.com
               </a>
             </p>
             <p className="text-sm text-gray-500 dark:text-gray-400">
               <a
-                href="tel:263773270686"
-                target="__blank"
+                href="tel:+263773270686"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:underline"
               >
-                263 773 270 686
-              </a>
-            </p>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              <a href="/" className="hover:underline" target="__blank">
-                Facebook
-              </a>
-            </p>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              <a href="/" className="hover:underline">
-                Instagram
+                +263 773 270 686
               </a>
             </p>
             <p className="text-sm text-gray-500 dark:text-gray-400">
               <a
-                href="tel:2124567890"
-                target="__blank"
+                href="https://wa.me/263773270686"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:underline"
               >
-                Whatsapp
+                WhatsApp
               </a>
             </p>
           </form>
